@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Save the Date!</title>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      background: transparent; /* Blends right into your Canva website! */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+      text-align: center;
+    }
+    .card-wrapper {
+      position: relative;
+      width: 320px;
+      height: 180px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+      background: linear-gradient(135deg, #fff8f0, #fce4ec);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    .reveal-content {
+      padding: 20px;
+      color: #333;
+    }
+    .reveal-label {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #b76e79;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .reveal-date {
+      font-size: 30px;
+      font-weight: 800;
+      color: #2c2c2c;
+    }
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+      transition: opacity 0.6s ease;
+    }
+    canvas:active { cursor: grabbing; }
+    .extras {
+      margin-top: 24px;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: all 0.7s ease;
+      pointer-events: none;
+      max-width: 360px;
+      width: 100%;
+    }
+    .extras.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .time-box {
+      background: #ffffff;
+      border: 1px solid #f0d6da;
+      border-radius: 12px;
+      padding: 10px 12px;
+      min-width: 68px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    .time-box span {
+      display: block;
+      font-size: 22px;
+      font-weight: 800;
+      color: #b76e79;
+    }
+    .time-box small {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #777;
+      letter-spacing: 1px;
+    }
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(0,0,0,0.12); }
+    .btn-primary { background: #b76e79; color: #fff; }
+    .btn-secondary { background: #fff; color: #b76e79; border: 2px solid #b76e79; }
+  </style>
+</head>
+<body>
+
+  <div class="card-wrapper" id="card">
+    <div class="reveal-content">
+      <div class="reveal-label">Save the Date</div>
+      <div class="reveal-date">24 Jan 2027</div>
+    </div>
+    <canvas id="scratchCanvas"></canvas>
+  </div>
+
+  <div class="extras" id="extrasSection">
+    <div class="countdown" id="countdown">
+      <div class="time-box"><span id="days">00</span><small>Days</small></div>
+      <div class="time-box"><span id="hours">00</span><small>Hrs</small></div>
+      <div class="time-box"><span id="minutes">00</span><small>Min</small></div>
+      <div class="time-box"><span id="seconds">00</span><small>Sec</small></div>
+    </div>
+    <div class="btn-group">
+      <!-- Replace # with your RSVP form link (e.g. Google Form) -->
+      <a href="#" target="_blank" class="btn btn-primary">RSVP Now</a>
+      <!-- Opens Google Calendar with 24 Jan 2027 pre-filled -->
+      <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Save+the+Date!&dates=20270124/20270125" target="_blank" class="btn btn-secondary">Add to Calendar</a>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('scratchCanvas');
+    const ctx = canvas.getContext('2d');
+    const extras = document.getElementById('extrasSection');
+    let isDrawing = false;
+    let revealed = false;
+
+    function initCanvas() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+
+      // Shiny metallic gold foil gradient
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#d4af37');
+      grad.addColorStop(0.5, '#f9e596');
+      grad.addColorStop(1, '#aa8018');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Prompt text on foil
+      ctx.fillStyle = '#6b4e00';
+      ctx.font = 'bold 18px Segoe UI, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('Scratch to Reveal the Date!', canvas.width / 2, canvas.height / 2);
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    function scratch(e) {
+      if (!isDrawing || revealed) return;
+      e.preventDefault();
+      const { x, y } = getPos(e);
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(x, y, 22, 0, Math.PI * 2);
+      ctx.fill();
+      checkProgress();
+    }
+
+    function checkProgress() {
+      const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let transparent = 0;
+      for (let i = 3; i < pixels.length; i += 4) {
+        if (pixels[i] === 0) transparent++;
+      }
+      const percent = (transparent / (pixels.length / 4)) * 100;
+      if (percent > 45 && !revealed) {
+        revealed = true;
+        canvas.style.opacity = '0';
+        setTimeout(() => { canvas.style.display = 'none'; }, 600);
+        extras.classList.add('show');
+        confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+      }
+    }
+
+    canvas.addEventListener('mousedown', (e) => { isDrawing = true; scratch(e); });
+    canvas.addEventListener('mousemove', scratch);
+    window.addEventListener('mouseup', () => { isDrawing = false; });
+    canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); }, { passive: false });
+    canvas.addEventListener('touchmove', scratch, { passive: false });
+    window.addEventListener('touchend', () => { isDrawing = false; });
+
+    // Live Countdown to 24 Jan 2027
+    const targetDate = new Date('January 24, 2027 00:00:00').getTime();
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+      if (diff <= 0) return;
+      document.getElementById('days').textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+      document.getElementById('hours').textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+    initCanvas();
+  </script>
+</body>
+</html>
