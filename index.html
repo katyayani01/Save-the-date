@@ -42,12 +42,12 @@
     /* Scratch card locked strictly INSIDE the carved doorway */
     .doorway-scratch {
       position: absolute;
-      top: 56%;
+      top: 57.5%;     /* Lowered slightly to clear the top arch */
       left: 50%;
       transform: translateX(-50%);
-      width: 12.5%;
-      height: 29%;
-      border-radius: 3px;
+      width: 10.2%;   /* Slimmer to sit cleanly inside the two pillars */
+      height: 22.5%;  /* Shorter so it doesn't spill over the bottom railing */
+      border-radius: 2px;
       overflow: hidden;
       background: #f9efe6;
       display: flex;
@@ -55,7 +55,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      box-shadow: inset 0 0 8px rgba(74,14,23,0.22);
+      box-shadow: inset 0 0 6px rgba(74,14,23,0.22);
       z-index: 2;
     }
 
@@ -68,7 +68,7 @@
       margin-bottom: 2px;
     }
     .reveal-date {
-      font-size: 11px;
+      font-size: 9px;
       font-weight: bold;
       color: #4a0e17;
       line-height: 1.1;
