@@ -42,12 +42,12 @@
     /* Scratch card locked strictly INSIDE the carved doorway */
     .doorway-scratch {
       position: absolute;
-      top: 58%;       /* Moves it down slightly to clear the top arch */
-      left: 50%;
+      top: 58.2%;
+      left: 49.6%;      /* Nudged left to center inside the carved frame */
       transform: translateX(-50%);
-      width: 9.2%;    /* Narrower so the carved pillars show on both sides */
-      height: 19.5%;  /* Shorter so the bottom ledge stays visible */
-      border-radius: 2px;
+      width: 8.6%;      /* Slimmer so the carved inner arch shows on both sides */
+      height: 18.8%;    /* Shorter so it sits cleanly above the lattice panel */
+      border-radius: 3px;
       overflow: hidden;
       background: #f9efe6;
       display: flex;
@@ -184,22 +184,29 @@
     let revealed = false;
 
     function initCanvas() {
-      canvas.width = canvas.offsetWidth || 60;
-      canvas.height = canvas.offsetHeight || 80;
-      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      const dpr = window.devicePixelRatio || 2;
+      const w = canvas.offsetWidth || 60;
+      const h = canvas.offsetHeight || 80;
+
+      // Multiply by device pixel ratio so text is crystal clear!
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const grad = ctx.createLinearGradient(0, 0, w, h);
       grad.addColorStop(0, '#7a1622');
       grad.addColorStop(0.5, '#9b2434');
       grad.addColorStop(1, '#5e0f19');
       ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillRect(0, 0, w, h);
 
       ctx.fillStyle = '#f6e7d4';
-      ctx.font = 'bold 6.5px Segoe UI, sans-serif';
+      ctx.font = 'bold 7px Segoe UI, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('SCRATCH', canvas.width / 2, canvas.height / 2 - 9);
-      ctx.fillText('TO', canvas.width / 2, canvas.height / 2);
-      ctx.fillText('REVEAL', canvas.width / 2, canvas.height / 2 + 9);
+      ctx.fillText('SCRATCH', w / 2, h / 2 - 8);
+      ctx.fillText('TO', w / 2, h / 2);
+      ctx.fillText('REVEAL', w / 2, h / 2 + 8);
     }
 
     function getPos(e) {
