@@ -15,13 +15,13 @@
       min-height: 100vh;
     }
 
-    /* Main palace poster container */
+    /* Main palace poster container with your EXACT raw GitHub URL */
     .invite-container {
       position: relative;
       width: 100%;
-      max-width: 430px; /* Perfect mobile poster width */
+      max-width: 430px;
       aspect-ratio: 9 / 16;
-      background: url('palace.jpg') center/cover no-repeat;
+      background: url('https://github.com/katyayani01/Save-the-date/blob/main/palace.png?raw=true') center/cover no-repeat;
       box-shadow: 0 20px 50px rgba(0,0,0,0.45);
       overflow: hidden;
     }
@@ -29,7 +29,7 @@
     /* Scratch card positioned right inside the carved doorway */
     .doorway-scratch {
       position: absolute;
-      top: 51%;     /* Tweak up/down if your doorway sits slightly higher/lower */
+      top: 51%;     /* Tweak slightly if your doorway sits higher/lower */
       left: 50%;
       transform: translateX(-50%);
       width: 31%;   /* Matches the width of the jharokha doorway */
@@ -180,7 +180,7 @@
       canvas.width = canvas.offsetWidth;
       canvas.height = canvas.offsetHeight;
 
-      // Deep maroon textured foil overlay matching your inspiration
+      // Deep maroon textured foil overlay matching your palace
       const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
       grad.addColorStop(0, '#7a1622');
       grad.addColorStop(0.5, '#9b2434');
@@ -188,7 +188,7 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Gold "SCRATCH TO REVEAL" text inside doorway
+      // Cream/gold "SCRATCH TO REVEAL" text inside doorway
       ctx.fillStyle = '#f6e7d4';
       ctx.font = 'bold 11px Segoe UI, sans-serif';
       ctx.textAlign = 'center';
