@@ -13,28 +13,30 @@
       align-items: center;
       justify-content: center;
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    /* Main palace poster container with your EXACT raw GitHub URL */
+    /* Main palace poster container - cleanly centered & sized */
     .invite-container {
       position: relative;
       width: 100%;
       max-width: 430px;
       aspect-ratio: 9 / 16;
-      background: url('https://github.com/katyayani01/Save-the-date/blob/main/palace.png?raw=true') center/cover no-repeat;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      background: url('https://github.com/katyayani01/Save-the-date/blob/main/palace.png?raw=true') center center / contain no-repeat;
+      background-color: #4a0e17;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
       overflow: hidden;
     }
 
-    /* Scratch card positioned right inside the carved doorway */
+    /* Scratch card tucked neatly INSIDE the carved doorway */
     .doorway-scratch {
       position: absolute;
-      top: 51%;     /* Tweak slightly if your doorway sits higher/lower */
+      top: 53.5%;     /* Lowered right into the doorway opening */
       left: 50%;
       transform: translateX(-50%);
-      width: 31%;   /* Matches the width of the jharokha doorway */
-      height: 17%;  /* Matches the height of the jharokha doorway */
-      border-radius: 6px;
+      width: 24%;     /* Narrower so it stays inside the pillars */
+      height: 16%;    /* Taller rectangle matching the doorway */
+      border-radius: 4px;
       overflow: hidden;
       background: #f9efe6;
       display: flex;
@@ -42,22 +44,22 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      box-shadow: inset 0 0 12px rgba(74,14,23,0.2);
+      box-shadow: inset 0 0 10px rgba(74,14,23,0.22);
     }
 
     .reveal-label {
-      font-size: 9px;
-      letter-spacing: 1.5px;
+      font-size: 7.5px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       color: #6b1420;
       font-weight: bold;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
     .reveal-date {
-      font-size: 20px;
+      font-size: 16px;
       font-weight: bold;
       color: #4a0e17;
-      line-height: 1.1;
+      line-height: 1.15;
     }
 
     canvas {
@@ -71,42 +73,44 @@
     }
     canvas:active { cursor: grabbing; }
 
-    /* Maroon "ADD TO CALENDAR" pill button below the doorway */
+    /* Maroon "ADD TO CALENDAR" pill button floating right below the doorway */
     .calendar-btn {
       position: absolute;
-      top: 72.5%;
+      top: 73.5%;
       left: 50%;
       transform: translateX(-50%);
       background: #6b1420;
       color: #f6e7d4;
       text-decoration: none;
-      padding: 10px 22px;
+      padding: 9px 20px;
       border-radius: 30px;
       font-family: 'Segoe UI', sans-serif;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 1.8px;
+      letter-spacing: 1.6px;
       text-transform: uppercase;
       border: 1px solid #d4af37;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.35);
       white-space: nowrap;
       transition: transform 0.2s ease, background 0.2s ease;
+      z-index: 2;
     }
     .calendar-btn:hover {
       background: #841928;
       transform: translateX(-50%) translateY(-2px);
     }
 
-    /* Gold-rimmed circular countdown timers at the bottom */
+    /* Gold-rimmed circular countdown timers cleanly aligned in the bottom maroon space */
     .countdown-row {
       position: absolute;
-      bottom: 7%;
+      bottom: 4.5%;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       font-family: 'Segoe UI', sans-serif;
+      z-index: 2;
     }
     .unit {
       display: flex;
@@ -114,30 +118,30 @@
       align-items: center;
     }
     .circle {
-      width: 52px;
-      height: 52px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      background: rgba(74, 14, 23, 0.88);
+      background: rgba(74, 14, 23, 0.92);
       border: 1.5px solid #d4af37;
       color: #f6e7d4;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 700;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
     }
     .unit small {
       margin-top: 5px;
-      font-size: 9px;
-      letter-spacing: 1.5px;
+      font-size: 8.5px;
+      letter-spacing: 1.4px;
       color: #f6e7d4;
       font-weight: 600;
       text-shadow: 0 1px 3px rgba(0,0,0,0.6);
     }
     .colon {
       color: #d4af37;
-      font-size: 18px;
+      font-size: 16px;
       font-weight: bold;
       margin-bottom: 16px;
     }
@@ -180,7 +184,6 @@
       canvas.width = canvas.offsetWidth;
       canvas.height = canvas.offsetHeight;
 
-      // Deep maroon textured foil overlay matching your palace
       const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
       grad.addColorStop(0, '#7a1622');
       grad.addColorStop(0.5, '#9b2434');
@@ -188,14 +191,13 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Cream/gold "SCRATCH TO REVEAL" text inside doorway
       ctx.fillStyle = '#f6e7d4';
-      ctx.font = 'bold 11px Segoe UI, sans-serif';
+      ctx.font = 'bold 9.5px Segoe UI, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('SCRATCH', canvas.width / 2, canvas.height / 2 - 14);
+      ctx.fillText('SCRATCH', canvas.width / 2, canvas.height / 2 - 12);
       ctx.fillText('TO', canvas.width / 2, canvas.height / 2);
-      ctx.fillText('REVEAL', canvas.width / 2, canvas.height / 2 + 14);
+      ctx.fillText('REVEAL', canvas.width / 2, canvas.height / 2 + 12);
     }
 
     function getPos(e) {
@@ -211,7 +213,7 @@
       const { x, y } = getPos(e);
       ctx.globalCompositeOperation = 'destination-out';
       ctx.beginPath();
-      ctx.arc(x, y, 16, 0, Math.PI * 2);
+      ctx.arc(x, y, 14, 0, Math.PI * 2);
       ctx.fill();
       checkProgress();
     }
@@ -235,7 +237,6 @@
     canvas.addEventListener('touchmove', scratch, { passive: false });
     window.addEventListener('touchend', () => (isDrawing = false));
 
-    // Countdown to 24 Jan 2027
     const targetDate = new Date('January 24, 2027 00:00:00').getTime();
     function updateCountdown() {
       const diff = targetDate - Date.now();
