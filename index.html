@@ -13,35 +13,40 @@
       align-items: center;
       justify-content: center;
       min-height: 100vh;
-      padding: 16px;
+      padding: 24px 16px;
     }
 
-    /* Main poster container - wraps tightly around the real palace image */
-    .invite-container {
+    /* Main vertical stack — nothing can EVER overlap! */
+    .invite-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 480px;
+      background: #4a0e17;
+    }
+
+    /* Palace container wraps strictly around the landscape image */
+    .palace-stage {
       position: relative;
       width: 100%;
-      max-width: 420px;
-      background: #4a0e17;
-      border-radius: 8px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.55);
       overflow: hidden;
     }
 
-    /* Real <img> tag so the palace NEVER disappears! */
     .palace-img {
       display: block;
       width: 100%;
       height: auto;
     }
 
-    /* Scratch card tucked inside the carved doorway */
+    /* Scratch card locked strictly INSIDE the carved doorway */
     .doorway-scratch {
       position: absolute;
-      top: 52%;      /* Move up/down slightly to match your doorway */
+      top: 56%;
       left: 50%;
       transform: translateX(-50%);
-      width: 18%;    /* Matches doorway width */
-      height: 14%;   /* Matches doorway height */
+      width: 12.5%;
+      height: 29%;
       border-radius: 3px;
       overflow: hidden;
       background: #f9efe6;
@@ -55,15 +60,15 @@
     }
 
     .reveal-label {
-      font-size: 6px;
-      letter-spacing: 0.8px;
+      font-size: 5px;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
       color: #6b1420;
       font-weight: bold;
       margin-bottom: 2px;
     }
     .reveal-date {
-      font-size: 13px;
+      font-size: 11px;
       font-weight: bold;
       color: #4a0e17;
       line-height: 1.1;
@@ -80,45 +85,42 @@
     }
     canvas:active { cursor: grabbing; }
 
-    /* Maroon "ADD TO CALENDAR" pill button floating right below the palace */
+    /* Maroon "ADD TO CALENDAR" pill button sitting cleanly BELOW the palace */
     .calendar-btn {
-      position: absolute;
-      top: 74%;
-      left: 50%;
-      transform: translateX(-50%);
+      margin-top: 22px;
       background: #6b1420;
       color: #f6e7d4;
       text-decoration: none;
-      padding: 9px 20px;
+      padding: 11px 24px;
       border-radius: 30px;
       font-family: 'Segoe UI', sans-serif;
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 1.6px;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
       border: 1px solid #d4af37;
       box-shadow: 0 6px 16px rgba(0,0,0,0.35);
       white-space: nowrap;
-      z-index: 3;
+      transition: transform 0.2s ease, background 0.2s ease;
     }
-    .calendar-btn:hover { background: #841928; }
+    .calendar-btn:hover {
+      background: #841928;
+      transform: translateY(-2px);
+    }
 
-    /* Gold-rimmed circular countdown timers */
+    /* Gold-rimmed circular countdown timers sitting cleanly BELOW the button */
     .countdown-row {
-      position: absolute;
-      bottom: 4.5%;
-      left: 50%;
-      transform: translateX(-50%);
+      margin-top: 26px;
       display: flex;
       align-items: center;
-      gap: 7px;
+      justify-content: center;
+      gap: 10px;
       font-family: 'Segoe UI', sans-serif;
-      z-index: 3;
     }
     .unit { display: flex; flex-direction: column; align-items: center; }
     .circle {
-      width: 48px;
-      height: 48px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
       background: rgba(74, 14, 23, 0.92);
       border: 1.5px solid #d4af37;
@@ -126,36 +128,36 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
+      font-size: 18px;
       font-weight: 700;
       box-shadow: 0 4px 10px rgba(0,0,0,0.3);
     }
     .unit small {
-      margin-top: 5px;
-      font-size: 8.5px;
-      letter-spacing: 1.4px;
+      margin-top: 6px;
+      font-size: 9px;
+      letter-spacing: 1.5px;
       color: #f6e7d4;
       font-weight: 600;
     }
     .colon {
       color: #d4af37;
-      font-size: 16px;
+      font-size: 18px;
       font-weight: bold;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
   </style>
 </head>
 <body>
 
-  <div class="invite-container">
-    <!-- Palace Background Image -->
-    <img class="palace-img" src="https://github.com/katyayani01/Save-the-date/blob/main/palace.png?raw=true" alt="Wedding Palace" />
-
-    <!-- Doorway Scratch Card -->
-    <div class="doorway-scratch">
-      <div class="reveal-label">Save the Date</div>
-      <div class="reveal-date">24 Jan<br>2027</div>
-      <canvas id="scratchCanvas"></canvas>
+  <div class="invite-wrapper">
+    <!-- Palace + Doorway Scratch Card -->
+    <div class="palace-stage">
+      <img class="palace-img" src="https://github.com/katyayani01/Save-the-date/blob/main/palace.png?raw=true" alt="Wedding Palace" />
+      <div class="doorway-scratch">
+        <div class="reveal-label">Save the Date</div>
+        <div class="reveal-date">24 Jan<br>2027</div>
+        <canvas id="scratchCanvas"></canvas>
+      </div>
     </div>
 
     <!-- Add to Calendar Button -->
@@ -182,8 +184,8 @@
     let revealed = false;
 
     function initCanvas() {
-      canvas.width = canvas.offsetWidth || 80;
-      canvas.height = canvas.offsetHeight || 100;
+      canvas.width = canvas.offsetWidth || 60;
+      canvas.height = canvas.offsetHeight || 80;
       const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
       grad.addColorStop(0, '#7a1622');
       grad.addColorStop(0.5, '#9b2434');
@@ -192,7 +194,7 @@
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       ctx.fillStyle = '#f6e7d4';
-      ctx.font = 'bold 7.5px Segoe UI, sans-serif';
+      ctx.font = 'bold 6.5px Segoe UI, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('SCRATCH', canvas.width / 2, canvas.height / 2 - 9);
@@ -214,7 +216,7 @@
       const { x, y } = getPos(e);
       ctx.globalCompositeOperation = 'destination-out';
       ctx.beginPath();
-      ctx.arc(x, y, 14, 0, Math.PI * 2);
+      ctx.arc(x, y, 12, 0, Math.PI * 2);
       ctx.fill();
       checkProgress();
     }
@@ -227,7 +229,7 @@
         revealed = true;
         canvas.style.opacity = '0';
         setTimeout(() => (canvas.style.display = 'none'), 600);
-        confetti({ particleCount: 130, spread: 80, origin: { y: 0.55 }, colors: ['#d4af37', '#f6e7d4', '#8b1e2d'] });
+        confetti({ particleCount: 130, spread: 80, origin: { y: 0.45 }, colors: ['#d4af37', '#f6e7d4', '#8b1e2d'] });
       }
     }
 
